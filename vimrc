@@ -1742,6 +1742,34 @@ function! SetupPluginRustVim()
 endfunction
 
 " ============================================================================
+" rustel-neovim
+"
+" Play Strudel/Rustel scores in Neovim.
+"
+" https://github.com/tzfm/rustel-neovim
+" https://rustel.cc/
+" https://github.com/tzfm/rustel
+" ============================================================================
+
+function! SetupPluginRustelNeovim()
+
+  " Neovim only, and only when the rustel binary is available.
+  if !has('nvim-0.9') || !executable('rustel')
+    return
+  endif
+
+  " Init: ••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••
+
+  " Native Vim init:
+  packadd rustel-neovim
+
+  " After: •••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••
+
+  lua require('rustel').setup()
+
+endfunction
+
+" ============================================================================
 " scss-syntax.vim
 "
 " Vim Syntax File for SCSS (Sassy CSS).
@@ -2785,6 +2813,7 @@ else
   " call SetupPluginNERDTreeGitPlugin()
   call SetupPluginRailsVim()
   call SetupPluginRustVim()
+  call SetupPluginRustelNeovim()
   call SetupPluginScssSyntaxVim()
   call SetupPluginSurround()
   " call SetupPluginSyntastic()

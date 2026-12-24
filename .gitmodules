@@ -281,3 +281,6 @@
 [submodule "vendor/github.com/chrisbra/Colorizer"]
 	path = vendor/github.com/chrisbra/Colorizer
 	url = https://github.com/chrisbra/Colorizer.git
+[submodule "vendor/github.com/tzfm/rustel-neovim"]
+	path = vendor/github.com/tzfm/rustel-neovim
+	url = https://github.com/tzfm/rustel-neovim.git
