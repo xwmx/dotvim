@@ -438,6 +438,32 @@ else
   " 'hybrid' is a good default to return to if necessary.
   " colorscheme hybrid
 
+  " Use alternative colorscheme for strudel files.
+  if has('nvim')
+    " Change ONLY this line to switch the theme for these files:
+    let s:strudel_scheme = 'catppuccin-nvim'
+
+    augroup catppuccin_strudel_files
+      autocmd!
+      autocmd BufEnter *.strudel,*.tidal,*.orc
+            \ if !empty(s:strudel_scheme)
+            \ && get(g:, 'colors_name', '') !=# s:strudel_scheme
+            \ |   let s:prev_scheme = get(g:, 'colors_name', '')
+            \ |   execute 'silent! colorscheme ' . fnameescape(s:strudel_scheme)
+            \ | endif
+      autocmd BufLeave *.strudel,*.tidal,*.orc
+            \ if !empty(get(s:, 'prev_scheme', ''))
+            \ |   execute 'silent! colorscheme ' . fnameescape(s:strudel_scheme)
+            \ |   call s:RestorePrevScheme()
+            \ | endif
+    augroup END
+
+    function! s:RestorePrevScheme() abort
+      execute 'silent! colorscheme ' . fnameescape(s:prev_scheme)
+      unlet s:prev_scheme
+    endfunction
+  endif
+
   " vim-snazzy with adjustments.
   " colorscheme snazzy
   " Match background to shell theme background.
