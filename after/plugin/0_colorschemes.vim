@@ -440,28 +440,29 @@ else
 
   " Use alternative colorscheme for strudel files.
   if has('nvim')
-    " Change ONLY this line to switch the theme for these files:
-    let s:strudel_scheme = 'catppuccin-nvim'
+    let s:rustel_scheme = 'catppuccin-nvim'
+    let s:rustel_patterns = '*.strudel,*.rustel,*.tidal,*.mondo,*.mini,*.scd,*.orc'
 
-    augroup catppuccin_strudel_files
-      autocmd!
-      autocmd BufEnter *.strudel,*.tidal,*.orc
-            \ if !empty(s:strudel_scheme)
-            \ && get(g:, 'colors_name', '') !=# s:strudel_scheme
-            \ |   let s:prev_scheme = get(g:, 'colors_name', '')
-            \ |   execute 'silent! colorscheme ' . fnameescape(s:strudel_scheme)
-            \ | endif
-      autocmd BufLeave *.strudel,*.tidal,*.orc
-            \ if !empty(get(s:, 'prev_scheme', ''))
-            \ |   execute 'silent! colorscheme ' . fnameescape(s:strudel_scheme)
-            \ |   call s:RestorePrevScheme()
-            \ | endif
-    augroup END
-
-    function! s:RestorePrevScheme() abort
-      execute 'silent! colorscheme ' . fnameescape(s:prev_scheme)
-      unlet s:prev_scheme
+    function! s:EnterRustel() abort
+      if !empty(s:rustel_scheme) && get(g:, 'colors_name', '') !=# s:rustel_scheme
+        let l:previous = get(g:, 'colors_name', '')
+        execute 'colorscheme ' . fnameescape(s:rustel_scheme)
+        let s:prev_scheme = empty(l:previous) ? 'default' : l:previous
+      endif
     endfunction
+
+    function! s:LeaveRustel() abort
+      if exists('s:prev_scheme')
+        execute 'colorscheme ' . fnameescape(s:prev_scheme)
+        unlet s:prev_scheme
+      endif
+    endfunction
+
+    augroup rustel_colorscheme
+      autocmd!
+      execute 'autocmd BufEnter ' . s:rustel_patterns . ' call <SID>EnterRustel()'
+      execute 'autocmd BufLeave ' . s:rustel_patterns . ' call <SID>LeaveRustel()'
+    augroup END
   endif
 
   " vim-snazzy with adjustments.
