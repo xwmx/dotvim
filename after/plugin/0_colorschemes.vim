@@ -438,7 +438,11 @@ else
   " 'hybrid' is a good default to return to if necessary.
   " colorscheme hybrid
 
-  " Use alternative colorscheme for strudel files.
+  " Use alternative colorscheme for rustel-supported file types.
+  "
+  " https://github.com/tzfm/rustel-neovim
+  " https://rustel.cc/
+  " https://github.com/tzfm/rustel
   if has('nvim')
     let s:rustel_scheme = 'catppuccin-nvim'
     let s:rustel_patterns = '*.strudel,*.rustel,*.tidal,*.mondo,*.mini,*.scd,*.orc'
